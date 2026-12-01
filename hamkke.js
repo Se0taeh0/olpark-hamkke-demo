@@ -32,14 +32,14 @@
     if(!g||!h||e===undefined){ $('#guideEmpty').textContent='세 가지 질문에 모두 답해 주세요.'; return; }
     var lvl = ['처음 물적응','기초','기초 이후'][+e];
     var rows = [
-      ['추천 반','<span class="tag new">제안</span>성인 장애인 전용 소규모반 ('+lvl+' 단계, 강사 1명당 적은 인원). 처음에는 주 1회 시범반'],
+      ['추천 반','<span class="tag new">제안</span>성인 장애인 수영 입문반 ('+lvl+' 단계부터, 강사 1명당 적은 인원). 물 적응·호흡·균형부터 시작'],
       ['등록 방법','<span class="tag new">제안</span>자정 선착순 대신 상담 신청 → 상담 → 반 배정. 자리가 없으면 대기 순번 안내'],
       ['요금 할인', g==='severe'
         ? '<span class="tag now">현재</span>본인 + 보호자 1인 50% 할인 (보호자도 같은 프로그램·시간 등록 시)'
         : '<span class="tag chk">확인 필요</span>심하지 않은 장애의 할인 기준은 수영장에 확인해 주세요 (02-2180-3732)'],
       ['동행자', h==='yes'
-        ? '<span class="tag new">제안</span>돕는 동행자 1인은 등록 없이 무료 입장 (지금은 같은 반에 등록해야 할인)'
-        : '혼자 이용 가능. 필요하면 장애인반 시간 보조 인력 배치 <span class="tag new">제안</span>'],
+        ? '<span class="tag chk">상담 때 확인</span>입수·탈의 보조 가능 범위는 상담에서 안내 (동행자 무료 입장은 후속 협의 과제)'
+        : '혼자 이용 가능'],
       ['필요 서류','<span class="tag chk">확인 필요</span>장애 확인 서류 (복지카드 등). 정확한 종류는 상담 때 안내'],
       ['다음 할 일','<button class="hk-btn sm" type="button" data-go2="apply">상담 신청하러 가기</button>']
     ];
@@ -101,6 +101,8 @@
   drawNtc();
 
   /* 6. 운영자 화면 */
+  var smax=Math.max.apply(null,D.slots.map(function(x){return x[1];}));
+  $('#slotBars').innerHTML=D.slots.map(function(x){return '<li'+(x[1]<=6?' style="color:#5E35C2;font-weight:700"':'')+'><span>'+x[0]+'시대'+(x[1]<=6?' (후보)':'')+'</span><span class="b" style="width:'+(x[1]/smax*100)+'%'+(x[1]<=6?';background:#7B4FE0':'')+'"></span><span>'+x[1]+'</span></li>';}).join('');
   var tot=D.lessonDecTotal, max=D.lessonDec[0][1];
   $('#whyLead').innerHTML='2026년 12월 올림픽수영장 수영 강좌 <b>'+tot+'개</b>의 대상별 구성. 개방된 강좌 <b>'+D.lessonAll.toLocaleString()+'건</b> 전체에서도 장애인 대상 강좌는 0건입니다.';
   $('#bars').innerHTML=D.lessonDec.map(function(r){return '<li><span>'+esc(r[0])+'</span><span class="b" style="width:'+(r[1]/max*100)+'%"></span><span>'+r[1]+'</span></li>';}).join('')+
