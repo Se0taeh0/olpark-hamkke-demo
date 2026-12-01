@@ -1,5 +1,5 @@
 /* 함께수영 창구 시연용 추가 스타일 (원본 main.css 변수 사용) */
-.demo-ribbon{background:#333;color:#fff;font-size:13px;text-align:center;padding:6px 12px;}
+.demo-ribbon{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#333;color:#fff;font-size:13px;text-align:center;padding:6px 12px;}
 .fixed-direct-link-wrap.hamkke > ul > li{background-color:#7B4FE0;}
 .fixed-direct-link-wrap.hamkke > ul > li:hover{background-color:#5E35C2;}
 .main-con-box.hamkke-card{display:block;margin-top:20px;background-color:#EDE6FF;border:2px solid #7B4FE0;padding:40px;}
